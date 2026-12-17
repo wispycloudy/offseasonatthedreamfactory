@@ -19,9 +19,6 @@
         <main class="max-width mx-auto px3 py4">
           <%- body %>
         </main>
-        <% if (is_post()) { %>
-          <%- partial('_partial/post/actions_mobile') %>
-        <% } %>
     </div>
     <% if (is_post() && page.toc !== false) { %>
       <% const outline = toc(page.content, { list_number: false }) %>
