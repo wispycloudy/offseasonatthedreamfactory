@@ -9,7 +9,7 @@
   </div>
   <%- page.content %>
   <div class="reading-pair">
-    <section>
+    <section class="reading-time">
       <div class="reading-title">
         <h2>Reading time</h2>
         <% if (charts.length > 1) { %>
@@ -35,7 +35,7 @@
         </div>
       <% }) %>
       <% if (charts.length) { %>
-        <small class="reading-note">Kindle reading time only. Print books are excluded.</small>
+        <small class="reading-note">Data from my kindle</small>
       <% } %>
     </section>
     <section class="favorites">
