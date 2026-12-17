@@ -16,9 +16,13 @@
   <% } %>
   <% if (theme.email_subscription) { %>
     <div class="footer-subscribe">
-      <a href="<%= theme.email_subscription %>" title="Get new posts by email via follow.it">Subscribe by email</a>
+      <label for="subscribe-email">New posts via follow.it</label>
       <span aria-hidden="true"> · </span>
       <a href="<%= url_for(config.feed.path) %>">RSS</a>
+      <form action="<%= theme.email_subscription %>" method="post">
+        <input id="subscribe-email" name="email" type="email" autocomplete="email" placeholder="Your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
     </div>
   <% } %>
   <div class="footer-left">
