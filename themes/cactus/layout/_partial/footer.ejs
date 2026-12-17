@@ -14,15 +14,9 @@
       <% } %>
     </div>
   <% } %>
-  <% if (theme.email_subscription) { %>
-    <div class="footer-subscribe">
-      <label for="subscribe-email">New posts via follow.it</label>
-      <span aria-hidden="true"> · </span>
+  <% if (config.feed && config.feed.path) { %>
+    <div class="footer-rss">
       <a href="<%= url_for(config.feed.path) %>">RSS</a>
-      <form action="<%= theme.email_subscription %>" method="post">
-        <input id="subscribe-email" name="email" type="email" autocomplete="email" placeholder="Your email" required>
-        <button type="submit">Subscribe</button>
-      </form>
     </div>
   <% } %>
   <div class="footer-left">
