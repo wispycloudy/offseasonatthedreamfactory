@@ -1,0 +1,6 @@
+<section id="search">
+  <h1><%= __('nav.search') %></h1>
+  <input type="search" class="search-input" id="search-input" data-index="<%= url_for(config.search.path) %>" aria-label="Search this blog" placeholder="Search titles, text and tags…" autofocus>
+  <p id="search-status" role="status" data-empty="<%= __('search.no_results') %>"></p>
+  <div id="search-result"></div>
+</section>

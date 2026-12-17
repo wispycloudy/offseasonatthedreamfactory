@@ -1,0 +1,73 @@
+<%
+  const { demo, books, charts, quotes } = readingLog(site.data)
+  const months = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')
+  const duration = n => Math.floor(n / 60) + 'h ' + (n % 60) + 'm'
+%>
+<section class="reading">
+  <div class="reading-title">
+    <h1><%= page.title %></h1>
+    <% if (demo) { %><span>Sample data</span><% } %>
+  </div>
+  <%- page.content %>
+  <div class="reading-pair">
+    <section>
+      <div class="reading-title">
+        <h2>Reading time</h2>
+        <% if (charts.length > 1) { %>
+          <select aria-label="Reading year" id="reading-year">
+            <% charts.forEach(chart => { %><option><%= chart.year %></option><% }) %>
+          </select>
+        <% } else if (charts.length) { %><span><%= charts[0].year %></span><% } %>
+      </div>
+      <% if (!charts.length) { %>No time logged yet.<% } %>
+      <% charts.forEach(({ year, values, total, ceiling }, index) => { %>
+        <div class="reading-chart" data-year="<%= year %>" <%= index ? 'hidden' : '' %>>
+          <div class="reading-total"><%= duration(total) %> total</div>
+          <div class="bars" role="group" aria-label="Monthly reading time in <%= year %>">
+            <span class="scale"><%= ceiling %>h</span>
+            <% values.forEach((value, month) => { %>
+              <div class="month" tabindex="0" aria-label="<%= months[month] %> <%= duration(value) %>">
+                <span class="bar" style="height:<%= 100 * value / (60 * ceiling) %>%"></span>
+                <span class="month-label" aria-hidden="true"><%= months[month][0] %></span>
+                <span class="month-value" aria-hidden="true"><%= months[month] %> · <%= duration(value) %></span>
+              </div>
+            <% }) %>
+          </div>
+        </div>
+      <% }) %>
+    </section>
+    <section class="favorites">
+      <div class="reading-title">
+        <h2>Favorite quotes</h2>
+        <% if (quotes.length > 1) { %><button type="button" id="another-quote" aria-label="Show another quote" title="Show another quote">↻</button><% } %>
+      </div>
+      <div aria-live="polite">
+        <% if (!quotes.length) { %>No quotes saved yet.<% } %>
+        <% quotes.forEach(([quote, title, author], index) => { %>
+          <figure <%= index ? 'hidden' : '' %>>
+            <blockquote><%= quote %></blockquote>
+            <figcaption><%= [author, title].filter(Boolean).join(' · ') %></figcaption>
+          </figure>
+        <% }) %>
+      </div>
+    </section>
+  </div>
+  <h2>Books <span class="book-count"><%= books.filter(book => book.finished).length %> finished</span></h2>
+  <% if (books.length) { %>
+    <table>
+      <thead><tr><th>Title</th><th>Author</th><th>Published</th><th>Started</th><th>Finished</th></tr></thead>
+      <tbody>
+        <% books.forEach(book => { %>
+          <tr>
+            <th scope="row"><%= book.title %></th>
+            <td data-label="Author"><%= book.author %></td>
+            <td data-label="Published"><%= book.published %></td>
+            <td data-label="Started"><%= book.started %></td>
+            <td data-label="Finished"><%= book.finished || 'In progress' %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } else { %>No books logged yet.<% } %>
+</section>
+<%- js('js/reading') %>

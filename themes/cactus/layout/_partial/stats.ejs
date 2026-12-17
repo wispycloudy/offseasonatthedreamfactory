@@ -1,0 +1,11 @@
+<div class="site-stats">
+  <a href="<%= url_for(theme.nav.reading || '/reading/') %>">
+    <strong><%= (site.data.reading?.books || []).filter(book => book.finished).length %></strong>Books
+  </a>
+  <a href="<%= url_for(config.archive_dir + '/') %>">
+    <strong><%= site.posts.length %></strong>Articles
+  </a>
+  <a href="<%= url_for(config.tag_dir + '/') %>">
+    <strong><%= site.tags.filter(tag => tag.length > 0).length %></strong>Tags
+  </a>
+</div>

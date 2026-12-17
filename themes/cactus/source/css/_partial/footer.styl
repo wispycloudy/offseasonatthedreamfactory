@@ -1,0 +1,97 @@
+#footer
+  margin-top: auto
+  padding-top: 2rem
+  margin-bottom: 10px
+  width: 100%
+  color: $color-meta
+  vertical-align: top
+  text-align: center
+  font-size: 12px
+
+  ul
+    margin: 0
+    padding: 0
+    list-style: none
+
+  li
+    display: inline-block
+    margin-right: 15px
+    border-right: 1px solid
+    border-color: $color-border
+    vertical-align: middle
+
+    a
+      margin-right: 15px
+
+  li:last-child
+    margin-right: 0
+    border-right: 0
+
+    a
+      margin-right: 0
+
+  a
+    color: $color-meta
+    text-decoration: underline
+    background-image: none
+
+  a:hover
+    color: lighten($color-meta, 20%)
+
+  .book-length
+    width: 100%
+    margin: 0 auto 1.5rem
+    line-height: 1.6
+
+    strong, cite
+      color: $color-text
+
+    cite
+      font-family: "Libre Baskerville", Georgia, serif
+      font-style: italic
+
+    progress
+      display: block
+      margin: .65rem auto 0
+      width: 10rem
+      height: 4px
+      border: 0
+      appearance: none
+      background: rgba($color-border, .2)
+      accent-color: $color-accent-1
+
+      &::-webkit-progress-bar
+        background: transparent
+
+      &::-webkit-progress-value
+        background: $color-accent-1
+
+      &::-moz-progress-bar
+        background: $color-accent-1
+
+  .footer-credit
+    width: 100%
+    margin-top: .35rem
+
+    span
+      white-space: nowrap
+
+  .footer-left
+    vertical-align: middle
+    line-height: 20px
+
+@media (min-width: 39rem)
+  #footer
+    display: flex
+    flex-flow: row wrap
+    justify-content: space-between
+    align-items: center
+    align-content: center
+    margin-bottom: 20px
+
+    .footer-left
+      align-self: flex-start
+      margin-right: 20px
+
+    .footer-right
+      align-self: flex-end

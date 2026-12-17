@@ -1,0 +1,45 @@
+<header id="header">
+  <a class="u-url u-uid" href="<%- url_for("/") %>">
+  <% if (theme.logo && theme.logo.enabled) { %>
+    <% if (theme.gravatar && (theme.gravatar.email || theme.gravatar.hash) && theme.logo.gravatar) { %>
+      <% if (theme.gravatar.email) { %>
+        <img id="logo" alt class="u-logo"
+          srcset="<%- gravatar(theme.gravatar.email) %>?s=<%= theme.logo.width %>, <%- gravatar(theme.gravatar.email) %>?s=<%= theme.logo.width*1.5 %> 1.5x, <%- gravatar(theme.gravatar.email) %>?s=<%= theme.logo.width*2 %> 2x"
+          src="<%- gravatar(theme.gravatar.email) %>" />
+      <% } else { %>
+        <img id="logo" alt class="u-logo"
+          srcset="https://www.gravatar.com/avatar/<%= theme.gravatar.hash %>?s=<%= theme.logo.width %>, https://www.gravatar.com/avatar/<%= theme.gravatar.hash %>?s=<%= theme.logo.width*1.5 %> 1.5x, https://www.gravatar.com/avatar/<%= theme.gravatar.hash %>?s=<%= theme.logo.width*2 %> 2x"
+          src="https://www.gravatar.com/avatar/<%= theme.gravatar.hash %>" />
+      <% } %>
+    <% } else { %>
+      <img id="logo" alt class="u-logo" src="<%- url_for(theme.logo.url) %>" />
+    <% } %>
+  <% } %>
+    <div id="title">
+      <h1 class="p-name"><%= config.title %></h1>
+    </div>
+  </a>
+  <% if (config.description || (theme.social_links && theme.social_links.length)) { %>
+    <%- partial('_partial/profile') %>
+  <% } %>
+  <%- partial('_partial/stats') %>
+  <nav id="nav">
+    <ul>
+      <% const temporaryTab = is_tag() ? '#' + page.tag : is_post() ? (page.title || 'Untitled') : null
+         for (const key in theme.nav) {
+           const current = !temporaryTab && (is_current(theme.nav[key]) || (key === 'home' && is_home()) || (key === 'articles' && is_archive()))
+      %>
+        <li>
+          <a href="<%= url_for(theme.nav[key]) %>"<% if (key === 'search') { %> id="search-link" aria-keyshortcuts="Control+k Meta+k" title="Search (Ctrl/⌘ K)"<% } %><% if (current) { %> aria-current="page"<% } %>>
+            <%= __('nav.' + key).replace('nav.', '') %>
+          </a>
+        </li>
+      <% } %>
+      <% if (temporaryTab) { %>
+        <li class="<%= is_post() ? 'article-tab' : 'tag-tab' %>">
+          <a href="<%= url_for(page.path) %>" aria-current="page"><%= temporaryTab %></a>
+        </li>
+      <% } %>
+    </ul>
+  </nav>
+</header>

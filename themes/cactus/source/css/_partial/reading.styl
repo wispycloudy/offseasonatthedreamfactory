@@ -1,0 +1,162 @@
+.reading
+  container-type: inline-size
+
+  .reading-title
+    display: flex
+    align-items: center
+    justify-content: space-between
+    gap: .5rem
+
+    h1, h2
+      margin: 0
+
+    span
+      color: $color-meta
+      font-size: .75rem
+
+  .reading-pair
+    display: grid
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+    gap: 2rem
+    margin-top: 1.5rem
+    padding-block: 1.5rem
+    border-block: 1px dotted $color-border
+
+  button, select
+    color: $color-accent-1
+    background: transparent
+    border: none
+    cursor: pointer
+    font: inherit
+
+  button
+    font: 1.4rem/1 sans-serif
+    padding: 0 .25rem
+
+    &:hover
+      color: $color-text
+
+  .favorites
+    border-inline-start: 1px dotted rgba($color-border, .5)
+    padding-inline-start: 1.5rem
+
+    figure
+      margin: 1rem 0 0
+
+    blockquote
+      margin: 0
+      font: italic 1rem/1.65 "Libre Baskerville", Georgia, serif
+
+    figcaption
+      margin-top: .75rem
+      color: $color-meta
+      font-size: .75rem
+
+  .reading-total
+    color: $color-meta
+    font-size: .8rem
+    margin-top: .5rem
+
+  .bars
+    position: relative
+    display: flex
+    margin: 2rem 0 1.5rem 2rem
+    height: 7rem
+    font-size: .7rem
+    color: $color-meta
+    border-top: 1px dotted rgba($color-border, .45)
+    border-bottom: 1px solid rgba($color-border, .6)
+
+  .scale
+    position: absolute
+    right: calc(100% + .4rem)
+    top: -.6rem
+
+  .month
+    display: flex
+    justify-content: center
+    align-items: flex-end
+    flex: 1
+    cursor: pointer
+
+    &:hover, &:focus
+      .month-value
+        display: block
+
+      .bar
+        background: $color-accent-2
+
+  .bar
+    width: 58%
+    background: $color-accent-1
+    border-radius: 2px 2px 0 0
+
+  .month-label
+    position: absolute
+    top: calc(100% + .3rem)
+
+  .month-value
+    display: none
+    position: absolute
+    right: 0
+    bottom: calc(100% + .3rem)
+    color: $color-text
+
+  .book-count
+    font-size: .75rem
+    font-weight: normal
+    color: $color-meta
+
+  table
+    display: table
+    width: 100%
+
+  th, td
+    padding: .8rem .5rem
+    vertical-align: top
+    border-bottom: 1px dotted rgba($color-border, .5)
+
+    &:first-child
+      padding-left: 0
+
+    &:last-child
+      padding-right: 0
+
+  td:nth-child(n+3)
+    white-space: nowrap
+
+  tbody th
+    font-size: .8rem
+
+@container (max-width: 37rem)
+  .reading
+    table, tbody, tr, th, td
+      display: block
+
+    thead
+      display: none
+
+    tr
+      border-top: 1px dotted rgba($color-border, .5)
+      padding: .8rem 0
+
+    td, th
+      border: none
+      padding: .1rem 0
+
+    td:before
+      content: attr(data-label)
+      display: inline-block
+      width: 6rem
+      color: $color-meta
+
+@container (max-width: 29rem)
+  .reading
+    .reading-pair
+      grid-template-columns: 1fr
+      gap: 1.5rem
+
+    .favorites
+      border-inline-start: 0
+      border-top: 1px dotted rgba($color-border, .5)
+      padding: 1.5rem 0 0

@@ -1,0 +1,52 @@
+.search-input
+  padding: 4px 7px
+  width: 100%
+  outline: none
+  border: solid 1px $color-accent-3
+  border-radius: 5px
+  background-color: $color-background
+  color: $color-text
+  font-size: 1.2rem
+  -webkit-border-radius: 5px
+  -moz-border-radius: 5px
+
+  &:focus
+    border: solid 1px $color-accent-1
+
+#search-result
+  ul.search-result-list
+    padding: 0
+    list-style-type: none
+
+  li
+    margin: 2em auto
+
+  a.search-result-title
+    background-image: none
+    color: $color-text
+    overflow-wrap: anywhere
+    font-weight: bold
+    line-height: 1.2
+
+  p.search-result
+    overflow: hidden
+    margin: .4em auto
+    max-height: 13em
+    text-align: justify
+    font-size: .8em
+
+  mark
+    color: inherit
+    background: rgba($color-accent-1, .2)
+
+#search
+  h1
+    margin-top: 0
+
+  input
+    font: inherit
+    padding: .75rem
+
+#search-status
+  font-size: .8rem
+  color: $color-meta

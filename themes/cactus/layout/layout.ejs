@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html<%= config.language ? " lang=" + config.language.substring(0, 2) : ""%>>
+<%- partial('_partial/head') %>
+<body class="with-sidebar <%- theme.direction -%>">
+    <% if (is_post()) { %>
+      <button type="button" id="sidebar-toggle" aria-controls="site-sidebar" aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <path d="M9 4v16"/>
+          <path class="arrow" d="m17 9-3 3 3 3"/>
+        </svg>
+      </button>
+    <% } %>
+    <div class="content index">
+        <aside id="site-sidebar" class="sidebar h-card">
+          <%- partial('_partial/header') %>
+          <%- partial('_partial/footer') %>
+        </aside>
+        <main class="max-width mx-auto px3 py4">
+          <%- body %>
+        </main>
+        <% if (is_post()) { %>
+          <%- partial('_partial/post/actions_mobile') %>
+        <% } %>
+    </div>
+    <% if (is_post() && page.toc !== false) { %>
+      <% const outline = toc(page.content, { list_number: false }) %>
+      <% if (outline) { %>
+        <nav id="article-outline" aria-label="Table of contents" hidden>
+          <button type="button" aria-label="Table of contents" aria-expanded="false" aria-controls="outline-panel">
+            <span class="outline-marks" aria-hidden="true"></span>
+          </button>
+          <div id="outline-panel" hidden>
+            <%- outline %>
+          </div>
+        </nav>
+        <%- js('js/outline') %>
+      <% } %>
+    <% } %>
+    <%- partial('_partial/styles') %>
+    <%- partial('_partial/scripts') %>
+</body>
+</html>

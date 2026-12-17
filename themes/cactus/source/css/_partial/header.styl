@@ -1,0 +1,242 @@
+.with-sidebar > .content
+  display: grid
+  grid-template-columns: 17.5rem minmax(0, 1fr)
+  align-items: start
+
+  main
+    width: 100%
+    min-width: 0
+
+.sidebar
+  display: flex
+  flex-direction: column
+  position: sticky
+  top: 0
+  height: calc(100vh - 2px)
+  overflow-y: auto
+  padding: 4rem 0 2rem
+  background: linear-gradient(rgba($color-border, .25), rgba($color-border, .25)) right 5px top / 1px 100% no-repeat
+  text-align: center
+  overflow-wrap: anywhere
+
+  #footer
+    position: static
+    display: block
+    margin: auto 0 0
+    padding: 2rem .75rem 0
+
+    .footer-left
+      margin: 0
+      height: auto
+
+#header
+  h1
+    margin: 0 auto
+    max-width: 13rem
+    color: $color-text
+    font-family: "Libre Baskerville", Georgia, serif
+    font-style: italic
+    font-weight: 400
+    font-size: 1.25rem
+    line-height: 1.45
+    text-wrap: balance
+
+  > a
+    display: inline-block
+    background: none
+
+  #logo
+    display: block
+    margin: 0 auto 1rem
+    width: $logo-width
+    height: $logo-height
+    border-radius: 5px
+    if $logo-grayout
+      filter: grayscale(100%)
+
+  &:hover #logo
+    filter: none
+
+  #about p
+    padding-inline: 1rem
+    text-align: center
+    font-size: .8rem
+
+  #nav ul
+    margin: 2rem 0 0
+    padding: 0
+    list-style: none
+
+    li
+      margin: 0
+
+    a
+      position: relative
+      display: block
+      padding: .6rem 2rem
+      text-align: end
+      background: none
+      color: $color-text
+
+      &:after
+        content: ''
+        position: absolute
+        inset-inline-end: 0
+        top: 50%
+        transform: translateY(-50%)
+        width: 11px
+        height: 11px
+        border: 2px solid $color-background
+        border-radius: 50%
+        background: $color-background
+        box-shadow: inset 0 0 0 1px $color-meta
+        transition: background-color .15s, box-shadow .15s
+
+      &[aria-current]
+        font-weight: bold
+        color: $color-accent-1
+
+      &:hover, &:focus-visible
+        color: $color-accent-1
+
+      &[aria-current]:after, &:hover:after, &:focus-visible:after
+        background: $color-accent-1
+        box-shadow: none
+
+.content .site-stats
+  display: grid
+  text-align: center
+  grid-template-columns: repeat(3, minmax(0, 1fr))
+  max-width: 16rem
+  margin: 1.75rem auto 0
+  padding: 0 .75rem
+  font-size: .75rem
+  line-height: 1.5
+  white-space: nowrap
+
+  strong
+    display: block
+    margin-bottom: .25rem
+    font-size: 1.15rem
+
+  a
+    background: none
+
+    + a
+      border-inline-start: 1px dotted rgba($color-border, .5)
+
+    &:hover, &:focus-visible
+      color: $color-accent-1
+
+#footer .site-stats
+  display: none
+
+.rtl .sidebar
+  background-position: left 5px top
+
+#sidebar-toggle
+  display: none
+
+@media screen and (min-width: 40rem)
+  #sidebar-toggle:not([hidden])
+    display: grid
+    place-items: center
+    position: fixed
+    z-index: 10
+    inset-inline-start: .5rem
+    top: .5rem
+    width: 2.5rem
+    height: 2.5rem
+    background: $color-background
+    color: $color-meta
+    border: none
+    border-radius: 5px
+    cursor: pointer
+
+    &:hover, &:focus-visible
+      color: $color-accent-1
+      background: $color-background-code
+
+  .sidebar-collapsed
+    .sidebar
+      display: none
+
+    #sidebar-toggle .arrow
+      transform-origin: 65% 50%
+      transform: rotate(180deg)
+
+    &.with-sidebar > .content
+      grid-template-columns: 3rem minmax(0, 1fr)
+
+      main
+        grid-column: 2
+
+@media screen and (max-width: 500px)
+  #sidebar-toggle ~ .index .sidebar #footer
+    padding-bottom: 5rem
+
+@media (min-width: 40rem) and (max-width: 52rem)
+  .with-sidebar > .content
+    grid-template-columns: 15rem minmax(0, 1fr)
+
+  .sidebar #footer
+    font-size: 11px
+
+  .with-sidebar main
+    padding-inline: 1.5rem
+
+@media (max-width: 39.99rem)
+  #header .site-stats
+    display: none
+
+  #footer .site-stats
+    display: grid
+    width: 100%
+    margin: 0 auto 1.5rem
+
+    a
+      color: $color-text
+      text-decoration: none
+
+  .with-sidebar > .content
+    display: flex
+
+    main
+      padding-block: 2rem
+
+  .sidebar
+    display: contents
+
+    #footer
+      order: 1
+      padding: 1rem
+
+  #header
+    width: 100%
+    padding: 2rem 1rem 0
+    text-align: center
+
+    > a
+      display: inline-flex
+      align-items: center
+      gap: 1rem
+
+    #logo
+      margin: 0
+
+    #nav ul
+      display: flex
+      flex-wrap: wrap
+      justify-content: center
+      column-gap: clamp(.5rem, 3vw, 1.25rem)
+      margin-top: 1rem
+      padding: 0
+      border-top: 0
+      border-bottom: 1px dotted rgba($color-border, .5)
+
+      .article-tab
+        display: none
+
+      a
+        padding: .65rem 0
+        padding-inline-end: 1.1rem

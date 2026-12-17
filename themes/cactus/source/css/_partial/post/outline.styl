@@ -1,0 +1,133 @@
+#article-outline
+  position: fixed
+  z-index: 100
+  right: .25rem
+  top: 50%
+  transform: translateY(-50%)
+
+  button
+    display: grid
+    place-items: center
+    width: 44px
+    min-height: 44px
+    padding: .75rem 0
+    border: none
+    background: transparent
+    cursor: pointer
+
+    &[aria-expanded="true"]
+      position: absolute
+      right: 0
+      top: 50%
+      transform: translateY(-50%)
+      opacity: 0
+      pointer-events: none
+
+  .outline-marks
+    display: flex
+    flex-direction: column
+    align-items: flex-end
+    gap: 10px
+    width: 24px
+    max-height: 38vh
+    overflow: hidden
+
+    span
+      flex: none
+      height: 3px
+      border-radius: 3px
+      background: rgba($color-meta, .55)
+
+    .current
+      width: 100% !important
+      background: $color-accent-1
+
+#outline-panel
+  width: max-content
+  max-width: calc(100vw - 1rem)
+  font-size: .8rem
+  padding: 1.25rem 0 1.25rem 2.5rem
+  background: linear-gradient(to left, $color-background 0, $color-background calc(100% - 2.5rem), transparent)
+
+  ol, li
+    list-style: none
+    margin: 0
+    padding: 0
+
+  .toc
+    max-height: 55vh
+    max-width: 18rem
+    overflow-y: auto
+    overscroll-behavior: contain
+    scrollbar-width: none
+
+  a
+    display: flex
+    align-items: center
+    justify-content: flex-end
+    gap: .65rem
+    padding: .42rem 10px .42rem .25rem
+    text-align: right
+    text-decoration: none
+    color: $color-meta
+    overflow-wrap: anywhere
+
+    &:after
+      content: ''
+      flex: none
+      width: var(--mark-width)
+      height: 3px
+      border-radius: 3px
+      background: currentColor
+      opacity: .55
+
+    &:hover, &:focus-visible, &[aria-current]
+      color: $color-accent-1
+
+      &:after
+        opacity: 1
+
+    &[aria-current]
+      font-weight: bold
+
+      &:after
+        width: 24px
+
+@media (prefers-reduced-motion: no-preference)
+  #outline-panel .toc-text
+    animation: outline-in .16s ease-out
+
+@keyframes outline-in
+  from
+    opacity: 0
+    transform: translateX(8px)
+  to
+    opacity: 1
+    transform: translateX(0)
+
+.e-content :is(h1,h2,h3,h4,h5,h6)[id]
+  scroll-margin-top: 2rem
+
+@media (min-width: 40rem)
+  .with-sidebar:has(#article-outline) > .index
+    padding-right: 1.75rem
+
+@media (max-width: 39.99rem)
+  #article-outline
+    top: auto
+    bottom: 4.5rem
+    transform: none
+
+    button
+      background: linear-gradient(to left, $color-background 65%, transparent)
+
+  #outline-panel
+    padding-block: .5rem
+    .toc
+      max-height: unquote('min(50vh, 100dvh - 10rem)')
+    a
+      min-height: 44px
+
+@media print
+  #article-outline
+    display: none

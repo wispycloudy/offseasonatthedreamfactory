@@ -1,0 +1,27 @@
+<footer id="footer">
+  <%- partial('_partial/stats') %>
+  <% const book = bookLength(site) %>
+  <% if (book) { %>
+    <div class="book-length">
+      <strong><%= book.count %> <%= book.words === 1 ? 'word' : 'words' %> written</strong>
+      <% if (book.reached) { %>
+        <div>Reached <cite><%= book.reached %></cite></div>
+      <% } %>
+      <div><%= book.comparison %></div>
+      <cite title="About <%= book.length.toLocaleString('en-US') %> words"><%= book.title %></cite>
+      <% if (book.words < book.length) { %>
+        <progress value="<%= book.words %>" max="<%= book.length %>" aria-label="Progress toward the length of <%= book.title %>"></progress>
+      <% } %>
+    </div>
+  <% } %>
+  <div class="footer-left">
+    <%= __('footer.copyright') %> &copy;
+    <% var endYear = (theme.copyright && theme.copyright.end_year) ? theme.copyright.end_year : new Date().getFullYear() %>
+    <% var startYear = (theme.copyright && theme.copyright.start_year) ? theme.copyright.start_year : new Date().getFullYear() %>
+    <%= startYear >= endYear ? endYear : startYear + "-" + endYear %>
+    <%= config.author || config.title %>
+  </div>
+  <div class="footer-credit">
+    Powered by <a href="https://hexo.io/">Hexo</a> | <span>Theme - <a href="https://github.com/probberechts/hexo-theme-cactus">Cactus</a></span>
+  </div>
+</footer>

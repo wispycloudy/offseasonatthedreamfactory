@@ -1,0 +1,79 @@
+.post-list
+  padding: 0
+
+  .post-item
+    margin-bottom: 1rem
+    margin-left: 0
+    list-style-type: none
+
+    .meta
+      display: block
+      margin-right: 16px
+      min-width: 100px
+      color: $color-meta
+      font-size: 14px
+
+@media (min-width: 480px)
+  .post-list
+    .post-item
+      display: flex
+      margin-bottom: 5px
+
+      .meta
+        text-align: left
+
+.project-list
+  padding: 0
+  list-style: none
+
+  .project-item
+    margin-bottom: 5px
+    p
+      display: inline
+
+.feed
+  margin: 0
+  padding: 0
+  list-style: none
+
+  .preview
+    margin: 0
+    padding-bottom: 2rem
+    border-bottom: 1px dotted rgba($color-border, .5)
+
+    + .preview
+      padding-top: 2rem
+
+    .cover
+      display: block
+      margin-bottom: 1.25rem
+      background: none
+
+      img
+        display: block
+        width: 100%
+        border-radius: 5px
+
+    .h1
+      margin: 0 0 .75rem
+      line-height: 1.4
+
+    p
+      margin: 0 0 1rem
+      text-align: start
+
+    .meta
+      display: flex
+      flex-wrap: wrap
+      gap: .25rem .9rem
+      color: $color-meta
+      font-size: .8rem
+
+      a
+        background: none
+        color: inherit
+        overflow-wrap: anywhere
+
+        &:hover, &:focus-visible
+          color: $color-accent-1
+          text-decoration: underline
