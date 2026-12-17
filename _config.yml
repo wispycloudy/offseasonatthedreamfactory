@@ -108,6 +108,7 @@ search:
   field: all
   content: true
 theme_config:
+  follow_it_verification: "Wf1tzmZmU4QGnAW1nGKH"
   email_subscription: https://api.follow.it/subscription-form/dnpGYTZvK0ZIcFpsQjcvOXVjM1djNUhGVlVtQUwxcVU5aFB1STVxWlFpSUZqUFdqWVFFRUFrbmRmMzdhcG9BZXJlVWc4aXcrRUdReUZIdUtmbzJVVzFGNXcrdWV2R0Z3UFJzUnRBM0FQVk1GNE5TSFRnSWUvdk5CTTk2MGxsalF8MjlJUWF4RHpZNnhMZXh2emdzenhJUDFLQUxFdXh6S2RBUVRZTjgzUTBQbz0=/8
   colorscheme: light
   nav:

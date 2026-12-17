@@ -1,6 +1,9 @@
 <head>
     <!-- so meta -->
     <meta charset="utf-8">
+    <% if (is_home() && theme.follow_it_verification) { %>
+      <meta name="follow.it-verification-code" content="<%= theme.follow_it_verification %>"/>
+    <% } %>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@1,400&amp;display=swap">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
