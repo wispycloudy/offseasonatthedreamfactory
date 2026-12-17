@@ -1,2 +1,0 @@
-# One favorite per line. Remove the leading # to include a line.
-# Quote text | Book title | Author

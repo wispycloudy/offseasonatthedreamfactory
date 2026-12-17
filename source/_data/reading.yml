@@ -5,8 +5,27 @@ books:
   #   published: "2024"
   #   started: "2026-01-04"
   #   finished: "2026-01-18"
+    - title: "Tom Brown's Schooldays"
+      author: "Thomas Hughes"
+      published: "1857"
+      started: "2026-12-17"
+      finished:
 
-# Total minutes spent reading each month, across all books.
+# Monthly totals in hours, minutes (e.g. 06, 52 means 6 hours 52 minutes).
 minutes:
-  # 2026-01: 420
-  # 2026-02: 315
+  2026-01: 17, 56
+  2026-02: 27, 52
+  2026-03: 23, 36
+  2026-04: 23, 42
+  2026-05: 31, 00
+  2026-06: 34, 12
+  2026-07: 29, 30
+  2026-08: 06, 52
+  2026-09: 08, 01
+  2026-10: 07, 25
+  2026-11: 07, 30
+  2026-12: 02, 21
+
+# One indented line per quote: Quote text | Book title | Author
+quotes: |
+  The composition of vast books is a laborious and impoverishing extravagance. To go on for five hundred pages developing an idea whose perfect oral exposition is possible in a few minutes! A better course of procedure is to pretend that these books already exist, and then to offer a resume, a commentary. | Ficciones | Jorge Luis Borges
