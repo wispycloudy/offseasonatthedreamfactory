@@ -14,11 +14,28 @@
       <% } %>
     </div>
   <% } %>
-  <% if (config.feed && config.feed.path) { %>
-    <div class="footer-rss">
+  <div class="footer-rss">
+    <button type="button" id="subscribe-open" aria-haspopup="dialog" aria-controls="subscribe-dialog">Subscribe by email</button>
+    <% if (config.feed && config.feed.path) { %>
+      <span aria-hidden="true"> · </span>
       <a href="<%= url_for(config.feed.path) %>">RSS</a>
-    </div>
-  <% } %>
+    <% } %>
+  </div>
+  <dialog id="subscribe-dialog" aria-labelledby="subscribe-title">
+    <form method="dialog">
+      <button class="close" aria-label="Close subscription form">×</button>
+    </form>
+    <form action="https://app.us15.list-manage.com/subscribe/post?u=4b97c016fed3eb8857c016cab&amp;id=553bd13958&amp;f_id=009f8ce0f0" method="post" target="_blank" rel="noopener">
+      <h2 id="subscribe-title">New posts by email</h2>
+      <label for="subscribe-email">Email address</label>
+      <input type="email" name="EMAIL" id="subscribe-email" autocomplete="email" required autofocus>
+      <div aria-hidden="true" style="position:absolute;left:-5000px">
+        <input type="text" name="b_4b97c016fed3eb8857c016cab_553bd13958" tabindex="-1" autocomplete="off" value="">
+      </div>
+      <button type="submit" name="subscribe" value="Subscribe">Subscribe</button>
+      <small>Mailchimp will open in a new tab.</small>
+    </form>
+  </dialog>
   <div class="footer-left">
     <%= __('footer.copyright') %> &copy;
     <% var endYear = (theme.copyright && theme.copyright.end_year) ? theme.copyright.end_year : new Date().getFullYear() %>

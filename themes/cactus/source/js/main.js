@@ -8,6 +8,14 @@ document.addEventListener('keydown', function (event) {
   else search.click();
 });
 
+const signupDialog = document.getElementById('subscribe-dialog');
+if (signupDialog) {
+  document.getElementById('subscribe-open').addEventListener('click', () => signupDialog.showModal());
+  signupDialog.addEventListener('click', event => {
+    if (event.target === signupDialog) signupDialog.close();
+  });
+}
+
 var sidebarToggle = document.getElementById("sidebar-toggle");
 if (sidebarToggle) {
   sidebarToggle.hidden = false;

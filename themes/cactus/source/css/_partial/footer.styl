@@ -73,12 +73,82 @@
     grid-column: 1 / -1
     margin-bottom: 1rem
 
-    a
+    button
+      padding: 0
+      background: none
+      border: 0
+      cursor: pointer
+      font: inherit
+      text-decoration: underline
+
+    a, button
       color: $color-text
       text-underline-offset: .2em
 
       &:hover, &:focus-visible
         color: $color-accent-1
+
+  #subscribe-dialog
+    margin: auto
+    width: 22rem
+    max-width: calc(100% - 2rem)
+    padding: 0
+    border: 1px solid rgba($color-border, .35)
+    border-radius: 6px
+    color: $color-text
+    background: $color-background
+    text-align: left
+    font-size: .875rem
+
+    &::backdrop
+      background: rgba(0, 0, 0, .4)
+
+    form[method="post"]
+      padding: 2rem 1.5rem 1.5rem
+
+    #subscribe-title
+      font: italic 1.2rem/1.5 "Libre Baskerville", Georgia, serif
+      margin: 0 1rem 1.25rem 0
+
+    button
+      border: none
+      cursor: pointer
+      font: inherit
+
+    .close
+      position: absolute
+      top: 0
+      right: 0
+      width: 2.75rem
+      height: 2.75rem
+      font-size: 1.5rem
+      color: $color-text
+      background: transparent
+
+    input[type="email"], button[type="submit"]
+      display: block
+      width: 100%
+      padding: .7rem
+      border-radius: 3px
+
+    input[type="email"]
+      margin: .4rem 0 .85rem
+      font-size: 1rem
+      border: 1px solid $color-border
+      outline-color: $color-accent-1
+
+    button[type="submit"]
+      background: $color-text
+      color: $color-background
+
+      &:hover
+        background: $color-quote
+
+    small
+      display: block
+      margin-top: .75rem
+      text-align: center
+      font-size: .75rem
 
   .footer-credit
     width: 100%
