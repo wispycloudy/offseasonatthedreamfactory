@@ -14,6 +14,13 @@
       <% } %>
     </div>
   <% } %>
+  <% if (theme.email_subscription) { %>
+    <div class="footer-subscribe">
+      <a href="<%= theme.email_subscription %>" title="Get new posts by email via follow.it">Subscribe by email</a>
+      <span aria-hidden="true"> · </span>
+      <a href="<%= url_for(config.feed.path) %>">RSS</a>
+    </div>
+  <% } %>
   <div class="footer-left">
     <%= __('footer.copyright') %> &copy;
     <% var endYear = (theme.copyright && theme.copyright.end_year) ? theme.copyright.end_year : new Date().getFullYear() %>
