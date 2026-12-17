@@ -1,0 +1,12 @@
+# Add one block per book. Leave finished blank until you finish it.
+books:
+  # - title: "Book title"
+  #   author: "Author name"
+  #   published: "2024"
+  #   started: "2026-01-04"
+  #   finished: "2026-01-18"
+
+# Total minutes spent reading each month, across all books.
+minutes:
+  # 2026-01: 420
+  # 2026-02: 315

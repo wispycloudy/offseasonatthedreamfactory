@@ -1,0 +1,38 @@
+books:
+  - title: "A Room with a View"
+    author: "E. M. Forster"
+    published: "1908"
+    started: "2026-11-21"
+    finished: "2026-12-08"
+  - title: "Persuasion"
+    author: "Jane Austen"
+    published: "1817"
+    started: "2026-09-02"
+    finished: "2026-09-24"
+  - title: "The Secret Garden"
+    author: "Frances Hodgson Burnett"
+    published: "1911"
+    started: "2026-04-19"
+    finished: "2026-05-07"
+  - title: "Alice’s Adventures in Wonderland"
+    author: "Lewis Carroll"
+    published: "1865"
+    started: "2026-01-12"
+    finished: "2026-01-19"
+minutes:
+  2026-01: 245
+  2026-02: 80
+  2026-03: 155
+  2026-04: 280
+  2026-05: 365
+  2026-06: 105
+  2026-07: 190
+  2026-08: 210
+  2026-09: 460
+  2026-10: 135
+  2026-11: 320
+  2026-12: 165
+quotes: |
+  My idea of good company is the company of clever, well-informed people, who have a great deal of conversation. | Persuasion | Jane Austen
+  “Curiouser and curiouser!” cried Alice. | Alice’s Adventures in Wonderland | Lewis Carroll
+  Where you tend a rose, my lad, a thistle cannot grow. | The Secret Garden | Frances Hodgson Burnett
