@@ -1,2 +1,24 @@
 .blog-post-comments
   margin-top: 4rem
+
+.post-discussion
+  margin-top: 3rem
+  border-top: 1px dotted $color-border
+
+  summary
+    padding: 1rem 0
+    cursor: pointer
+    font-weight: bold
+
+    &:hover, &:focus-visible, &::marker
+      color: $color-accent-1
+
+  #waline
+    --waline-font-size: 14px
+    --waline-theme-color: $color-accent-1
+    --waline-active-color: $color-quote
+    --waline-color: $color-text
+    --waline-bg-color: $color-background
+    --waline-bg-color-light: $color-background-code
+    --waline-border-color: rgba($color-border, .4)
+    --waline-box-shadow: none

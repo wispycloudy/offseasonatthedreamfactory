@@ -109,6 +109,7 @@ search:
   content: true
 theme_config:
   colorscheme: light
+  waline_server: https://waline-eta-red.vercel.app
   nav:
     home: /
     articles: /archives/

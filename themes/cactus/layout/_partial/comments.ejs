@@ -1,3 +1,12 @@
+<% if (page.comments !== false && theme.waline_server) { %>
+  <details class="post-discussion" id="comments">
+    <summary>Comments</summary>
+    <div id="waline" data-server="<%= theme.waline_server %>">
+      <noscript>Enable JavaScript to view comments.</noscript>
+    </div>
+  </details>
+  <script type="module" src="<%= url_for('js/comments.js') %>"></script>
+<% } %>
 <% if(page.comments && theme.disqus.enabled){ %>
     <div class="blog-post-comments">
         <div id="disqus_thread">
