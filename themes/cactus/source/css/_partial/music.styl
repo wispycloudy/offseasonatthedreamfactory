@@ -1,0 +1,113 @@
+.music
+  container-type: inline-size
+
+  h1
+    margin: 0
+
+  h2
+    margin: 2rem 0 1rem
+
+  .music-entry
+    display: grid
+    grid-template-columns: 5rem minmax(0, 1fr)
+
+  time
+    position: relative
+    padding-top: .75rem
+    border-right: 1px dotted $color-border
+    color: $color-meta
+    font-size: .8rem
+
+    &:after
+      content: ''
+      position: absolute
+      top: 1.45rem
+      right: 0
+      width: 7px
+      height: 7px
+      transform: translate(50%, -50%)
+      border-radius: 50%
+      background: $color-accent-1
+      box-shadow: 0 0 0 4px $color-background
+
+  .music-track
+    padding: 0 0 2rem 1.5rem
+
+    p
+      margin: .6rem 0 0
+      text-align: start
+
+  summary
+    display: flex
+    align-items: center
+    gap: 1rem
+    min-height: 3rem
+    line-height: 1.5
+    list-style: none
+    cursor: pointer
+
+    &::-webkit-details-marker
+      display: none
+
+    &:hover strong, &:focus-visible strong
+      color: $color-accent-1
+
+  .artist
+    display: block
+    color: $color-meta
+    font-size: .85rem
+
+  .music-cover
+    flex: 0 0 4rem
+    height: 4rem
+    overflow: hidden
+    border-radius: 4px
+    background: $color-background-code url('/wispyclouds.svg') center / 60% no-repeat
+
+    img
+      display: block
+      width: 100%
+      height: 100%
+      object-fit: cover
+
+  .music-source
+    display: inline-block
+    margin: .3rem 0 0 5rem
+    font-size: .75rem
+    background: none
+    color: $color-meta
+
+    &:hover, &:focus-visible
+      color: $color-accent-1
+
+  details[open] + .music-source
+    margin-left: 0
+
+  iframe
+    display: block
+    width: 100%
+    aspect-ratio: 16/9
+    min-height: 200px
+    margin-top: 1rem
+    border: 0
+    border-radius: 8px
+
+@container (max-width: 27rem)
+  .music
+    .music-entry
+      display: block
+      border-left: 1px dotted $color-border
+      padding-left: 1rem
+
+    time
+      display: block
+      padding: 0 0 .5rem
+      border: 0
+
+      &:after
+        left: -1rem
+        top: .7rem
+        transform: translate(-50%, -50%)
+
+    .music-track
+      padding-left: 0

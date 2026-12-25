@@ -1,0 +1,33 @@
+<% const tracks = musicTimeline(site.data.music?.tracks || []) %>
+<section class="music">
+  <h1><%= page.title %></h1>
+  <%- page.content %>
+  <% if (!tracks.length) { %><p>No music posted yet.</p><% } %>
+  <% let year
+     tracks.forEach(track => {
+       const current = track.date.slice(0, 4)
+       if (year !== current) {
+         year = current %>
+    <h2><%= year %></h2>
+  <% } %>
+    <div class="music-entry">
+      <time datetime="<%= track.date %>"><%= track.label %></time>
+      <div class="music-track">
+        <details data-src="<%= track.embed %>">
+          <summary>
+            <span class="music-cover" aria-hidden="true">
+              <% if (track.cover) { %><img src="<%= track.cover %>" alt="" loading="lazy" width="64" height="64"><% } %>
+            </span>
+            <span><strong><%= track.title || track.platform %></strong>
+              <% if (track.artist) { %><span class="artist"><%= track.artist %></span><% } %>
+            </span>
+          </summary>
+          <div class="music-player"></div>
+        </details>
+        <a class="music-source" href="<%= track.url %>" target="_blank" rel="noopener"><%= track.platform %> ↗</a>
+        <% if (track.note) { %><p><%= track.note %></p><% } %>
+      </div>
+    </div>
+  <% }) %>
+</section>
+<% if (tracks.length) { %><%- js('js/music') %><% } %>

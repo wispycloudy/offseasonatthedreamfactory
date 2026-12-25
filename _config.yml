@@ -109,11 +109,20 @@ search:
   content: true
 theme_config:
   colorscheme: light
+  favicon:
+    desktop:
+      url: /favicon.ico
+    android:
+      url: /wispyclouds-192.png
+    apple:
+      url: /wispyclouds-180.png
+    svg: /wispyclouds.svg
   waline_server: https://waline-eta-red.vercel.app
   nav:
     home: /
     articles: /archives/
     reading: /reading/
+    music: /music/
     about: /about/
     search: /search/
   social_links: []

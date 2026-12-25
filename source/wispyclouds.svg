@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Wispyclouds</title>
+  <path fill="#f6f3ed" d="M15 0H49Q64 0 64 15V49Q64 64 49 64H15Q0 64 0 49V15Q0 0 15 0Z"/>
+  <path fill="#d44375" d="M18 6C11 7 7 14 10 20C13 26 23 26 27 17C19 21 13 13 18 6Z"/>
+  <path fill="#302f30" d="M5 39C15 39 11 26 25 26C32 8 53 11 53 29C64 38 53 52 39 43C28 36 17 49 6 45C21 44 26 31 42 38C52 43 55 34 47 32C50 18 33 16 29 32C16 29 17 43 5 39Z"/>
+  <path fill="#302f30" d="M14 52C29 50 28 40 42 48C45 50 48 51 53 50C43 57 36 47 31 50C25 53 19 54 14 52Z"/>
+</svg>
