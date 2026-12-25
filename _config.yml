@@ -110,14 +110,6 @@ search:
 theme_config:
   colorscheme: light
   title_break_before: dream factory
-  favicon:
-    desktop:
-      url: /favicon.ico
-    android:
-      url: /wispyclouds-192.png
-    apple:
-      url: /wispyclouds-180.png
-    svg: /wispyclouds.svg
   waline_server: https://waline-eta-red.vercel.app
   nav:
     home: /
