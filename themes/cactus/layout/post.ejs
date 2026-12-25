@@ -1,6 +1,7 @@
 <div id="reading-progress" aria-hidden="true"></div>
 <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
   <header>
+    <img class="post-cover" itemprop="image" src="<%= url_for(thumbnail(page)) %>" alt="<%= page.cover_alt || '' %>" fetchpriority="high">
     <%- partial('_partial/post/title', { post: page, index: false, class_name: 'posttitle' }) %>
     <% if (page.subtitle) { %>
       <p class="post-subtitle" itemprop="alternativeHeadline"><%= page.subtitle %></p>

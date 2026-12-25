@@ -32,11 +32,17 @@
       display: inline
 
 .feed
+  container-type: inline-size
   margin: 0
   padding: 0
   list-style: none
 
   .preview
+    display: grid
+    grid-template-columns: minmax(0, 1fr) 32%
+    align-items: center
+    gap: 1.5rem
+    overflow-wrap: anywhere
     margin: 0
     padding-bottom: 2rem
     border-bottom: 1px dotted rgba($color-border, .5)
@@ -46,13 +52,14 @@
 
     .cover
       display: block
-      margin-bottom: 1.25rem
       background: none
 
       img
         display: block
         width: 100%
-        border-radius: 5px
+        aspect-ratio: 3 / 2
+        object-fit: cover
+        border-radius: 12px
 
     .h1
       margin: 0 0 .75rem
@@ -77,3 +84,12 @@
         &:hover, &:focus-visible
           color: $color-accent-1
           text-decoration: underline
+
+@container (max-width: 28rem)
+  .feed .preview
+    gap: .85rem
+    align-items: start
+
+    .cover img
+      aspect-ratio: 1
+      border-radius: 9px

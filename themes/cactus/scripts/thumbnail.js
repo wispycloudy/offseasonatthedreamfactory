@@ -5,5 +5,6 @@
 *     <%- thumbnail(post) %>
 */
 hexo.extend.helper.register('thumbnail', function (post) {
-    return post.thumbnail || post.banner || '';
+    return post.cover || post.thumbnail || post.banner ||
+      (post.layout === 'post' ? '/images/dusk.svg' : '');
 });

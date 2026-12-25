@@ -1,5 +1,7 @@
 ---
 title: Vibe Blogging
+cover: /images/vibe-blogging.jpg
+cover_alt: frogus
 subtitle: I hope I don't bore you with the technical details...
 date: 2026-12-19 15:02:52
 tags: tech
