@@ -109,6 +109,7 @@ search:
   content: true
 theme_config:
   colorscheme: light
+  title_break_before: dream factory
   favicon:
     desktop:
       url: /favicon.ico

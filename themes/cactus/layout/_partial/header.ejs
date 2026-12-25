@@ -16,7 +16,8 @@
     <% } %>
   <% } %>
     <div id="title">
-      <h1 class="p-name"><%= config.title %></h1>
+      <% const ending = theme.title_break_before %>
+      <h1 class="p-name"><% if (ending && config.title.endsWith(' ' + ending)) { %><%= config.title.slice(0, -ending.length) %><br><%= ending %><% } else { %><%= config.title %><% } %></h1>
     </div>
   </a>
   <% if (config.description || (theme.social_links && theme.social_links.length)) { %>
