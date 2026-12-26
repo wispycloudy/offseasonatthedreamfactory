@@ -130,16 +130,13 @@
     display: table
     width: 100%
 
+  tbody tr:nth-child(odd)
+    background-color: rgba($color-text, .06)
+
   th, td
     padding: .8rem .5rem
     vertical-align: top
-    border-bottom: 1px dotted rgba($color-border, .5)
-
-    &:first-child
-      padding-left: 0
-
-    &:last-child
-      padding-right: 0
+    border: none
 
   td:nth-child(n+3)
     white-space: nowrap
@@ -156,11 +153,9 @@
       display: none
 
     tr
-      border-top: 1px dotted rgba($color-border, .5)
-      padding: .8rem 0
+      padding: .8rem
 
     td, th
-      border: none
       padding: .1rem 0
 
     td:before
