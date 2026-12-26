@@ -31,8 +31,12 @@ hexo.extend.helper.register('readingLog', function (data) {
   const charts = Object.keys(years).sort().reverse().map(year => {
     const values = years[year];
     const total = values.reduce((sum, n) => sum + n, 0);
-    const ceiling = Math.max(1, Math.ceil(Math.max(...values) / 60));
-    return { year, values, total, ceiling };
+    // Four equal intervals, using minutes for short reading logs.
+    const peak = Math.max(...values);
+    const step = [5, 10, 15, 30, 60, 120, 180, 240, 300, 600, 900, 1200, 1800]
+      .find(minutes => minutes * 4 >= peak) || Math.ceil(peak / 2400) * 600;
+    const ticks = [0, 1, 2, 3, 4].map(i => i * step);
+    return { year, values, total, ticks, ceiling: step * 4 };
   });
   return { books, charts, quotes };
 });

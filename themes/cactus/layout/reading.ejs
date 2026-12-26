@@ -19,14 +19,18 @@
         <% } else if (charts.length) { %><span><%= charts[0].year %></span><% } %>
       </div>
       <% if (!charts.length) { %>No time logged yet.<% } %>
-      <% charts.forEach(({ year, values, total, ceiling }, index) => { %>
+      <% charts.forEach(({ year, values, total, ticks, ceiling }, index) => { %>
         <div class="reading-chart" data-year="<%= year %>" <%= index ? 'hidden' : '' %>>
           <div class="reading-total"><%= duration(total) %> total</div>
           <div class="bars" role="group" aria-label="Monthly reading time in <%= year %>">
-            <span class="scale"><%= ceiling %>h</span>
+            <% ticks.forEach(tick => { %>
+              <span class="scale" aria-hidden="true" style="bottom:<%= 100 * tick / ceiling %>%">
+                <span><%= ceiling < 240 ? tick + 'm' : (tick / 60) + 'h' %></span>
+              </span>
+            <% }) %>
             <% values.forEach((value, month) => { %>
               <div class="month" tabindex="0" aria-label="<%= months[month] %> <%= duration(value) %>">
-                <span class="bar" style="height:<%= 100 * value / (60 * ceiling) %>%"></span>
+                <span class="bar" style="height:<%= 100 * value / ceiling %>%"></span>
                 <span class="month-label" aria-hidden="true"><%= months[month][0] %></span>
                 <span class="month-value" aria-hidden="true"><%= months[month] %> · <%= duration(value) %></span>
               </div>

@@ -70,17 +70,25 @@
   .bars
     position: relative
     display: flex
-    margin: 2rem 0 1.5rem 2rem
+    margin: 2rem 0 1.5rem 2.4rem
     height: 7rem
     font-size: .7rem
     color: $color-meta
-    border-top: 1px dotted rgba($color-border, .45)
-    border-bottom: 1px solid rgba($color-border, .6)
 
   .scale
     position: absolute
-    right: calc(100% + .4rem)
-    top: -.6rem
+    width: 100%
+    border-bottom: 1px dotted rgba($color-border, .35)
+    pointer-events: none
+
+    &:first-child
+      border-bottom: 1px solid rgba($color-border, .6)
+
+    span
+      position: absolute
+      right: calc(100% + .4rem)
+      line-height: 1
+      transform: translateY(-50%)
 
   .month
     display: flex
@@ -97,6 +105,7 @@
         background: $color-accent-2
 
   .bar
+    position: relative
     width: 58%
     background: $color-accent-1
     border-radius: 2px 2px 0 0
