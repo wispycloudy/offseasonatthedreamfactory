@@ -1,7 +1,9 @@
-# Paste one public SoundCloud, YouTube or Spotify URL per line after a dash.
-# Optional overrides: use "- url: https://..." and indent any date, title,
-# artist, cover or note fields beneath it. Dates use YYYY-MM-DD.
+# Set added to the day you added the link, e.g. added: "2026-12-25".
+# Leave it blank for undated tracks. Optional fields: title, artist, cover, note.
 tracks:
-  - https://soundcloud.com/n_koh00/neon-satellite
-  - https://soundcloud.com/umeboz/bof22-36-8
-  - https://soundcloud.com/pr_g/cleome
+  - url: https://soundcloud.com/n_koh00/neon-satellite
+    added: "2026-12-24"
+  - url: https://soundcloud.com/umeboz/bof22-36-8
+    added: "2026-12-24"
+  - url: https://soundcloud.com/pr_g/cleome
+    added: "2026-12-24"

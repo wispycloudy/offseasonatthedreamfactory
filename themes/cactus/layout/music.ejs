@@ -5,13 +5,15 @@
   <% if (!tracks.length) { %><p>No music posted yet.</p><% } %>
   <% let year
      tracks.forEach(track => {
-       const current = track.date.slice(0, 4)
+       const current = track.date.slice(0, 4) || 'Undated'
        if (year !== current) {
          year = current %>
     <h2><%= year %></h2>
   <% } %>
     <div class="music-entry">
-      <time datetime="<%= track.date %>"><%= track.label %></time>
+      <% if (track.date) { %>
+        <time datetime="<%= track.date %>"><%= track.label %></time>
+      <% } %>
       <div class="music-track">
         <details data-src="<%= track.embed %>">
           <summary>

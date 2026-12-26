@@ -51,9 +51,7 @@ async function pageInfo(url) {
   }).end(html);
   return {
     title: meta['og:title'], cover: meta['og:image'],
-    artist: meta['og:description']?.split(' · ')[0],
-    date: (meta.uploadDate || meta.datePublished || meta['music:release_date'] ||
-      html.match(/"created_at":"(\d{4}-\d{2}-\d{2})/)?.[1])?.slice(0, 10)
+    artist: meta['og:description']?.split(' · ')[0]
   };
 }
 
@@ -71,7 +69,7 @@ async function metadata(platform, url) {
     title = title.slice(0, -artist.length - 4);
   }
   const cover = embed.thumbnail_url || page.cover;
-  return { title, artist, cover, date: page.date };
+  return { title, artist, cover };
 }
 
 const cacheFile = path.join(hexo.base_dir, 'music-cache.json');
@@ -95,14 +93,12 @@ hexo.extend.filter.register('before_generate', async function () {
   for (let i = 0; i < jobs.length; i += 4) {
     await Promise.all(jobs.slice(i, i + 4).map(async ([url, platform]) => {
       const saved = cache[url] || {};
-      const date = saved.date || new Date().toISOString().slice(0, 10);
       try {
         const info = await metadata(platform, url);
         cache[url] = { title: info.title, artist: info.artist || saved.artist,
-          cover: info.cover || saved.cover, date: info.date || date };
+          cover: info.cover || saved.cover };
       } catch (error) {
         hexo.log.warn('Music: %s for %s. Will retry next build.', error.message, url);
-        cache[url] = { ...saved, date };
       }
     }));
   }
@@ -114,13 +110,12 @@ hexo.extend.helper.register('musicTimeline', function (entries = []) {
     try {
       if (typeof entry === 'string') entry = { url: entry };
       const [platform, embed, url] = player(entry.url);
-      entry = { ...cache[url], ...entry };
-      const date = entry.date instanceof Date ? entry.date.toISOString().slice(0, 10) : String(entry.date);
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || new Date(date).toISOString().slice(0, 10) !== date) {
-        throw new Error('Expected a date in YYYY-MM-DD format');
+      const date = entry.added instanceof Date ? entry.added.toISOString().slice(0, 10) : String(entry.added ?? '').trim();
+      if (date && (!/^\d{4}-\d{2}-\d{2}$/.test(date) || new Date(date).toISOString().slice(0, 10) !== date)) {
+        throw new Error('Expected added in YYYY-MM-DD format');
       }
-      const label = new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-      return { ...entry, date, label, platform, embed };
+      const label = date && new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+      return { ...cache[url], ...entry, date, label, platform, embed };
     } catch (error) {
       throw new Error('music.yml entry ' + (index + 1) + ': ' + error.message);
     }
