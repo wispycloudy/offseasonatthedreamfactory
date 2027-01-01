@@ -40,20 +40,42 @@
     if (panel.inert) revealActive();
   }
   let hoverTimer;
+  let entryLink;
+  let pointer;
+  function clearEntryLink() {
+    entryLink?.classList.remove('pointer-entry');
+    entryLink = null;
+  }
   function setOpen(open) {
     clearTimeout(hoverTimer);
+    clearEntryLink();
     if (open === !panel.inert) return;
     panel.inert = !open;
     button.setAttribute('aria-expanded', String(open));
     if (!open) revealActive();
   }
   nav.addEventListener('pointerenter', event => {
+    nav.toggleAttribute('data-mouse', event.pointerType === 'mouse');
     if (event.pointerType !== 'mouse') return;
+    pointer = event;
     clearTimeout(hoverTimer);
-    if (panel.inert) hoverTimer = setTimeout(() => setOpen(true), 75);
+    if (panel.inert) hoverTimer = setTimeout(() => {
+      setOpen(true);
+      // Browsers may defer :hover until the next move after the button yields.
+      const hit = document.elementFromPoint(pointer.clientX, pointer.clientY);
+      if (panel.contains(hit)) {
+        entryLink = hit.closest('a');
+        entryLink?.classList.add('pointer-entry');
+      }
+    }, 75);
+  });
+  nav.addEventListener('pointermove', event => {
+    pointer = event;
+    clearEntryLink();
   });
   nav.addEventListener('pointerleave', event => {
     if (event.pointerType !== 'mouse') return;
+    clearEntryLink();
     clearTimeout(hoverTimer);
     // Only a keyboard user navigating the links should hold the panel open.
     if (!panel.inert) hoverTimer = setTimeout(() => {
@@ -63,10 +85,7 @@
   nav.addEventListener('focusout', event => {
     if (!nav.contains(event.relatedTarget)) setOpen(false);
   });
-  button.addEventListener('click', event => {
-    // A mouse click often follows hover. It must not activate the link below.
-    setOpen(event.pointerType === 'mouse' || panel.inert);
-  });
+  button.addEventListener('click', () => setOpen(panel.inert));
   list.addEventListener('click', event => {
     const link = event.target.closest('a');
     if (!link) return;
