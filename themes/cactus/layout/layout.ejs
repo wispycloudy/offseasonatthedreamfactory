@@ -24,9 +24,7 @@
       <% const outline = toc(page.content, { list_number: false }) %>
       <% if (outline) { %>
         <nav id="article-outline" aria-label="Table of contents" hidden>
-          <button type="button" aria-label="Table of contents" aria-expanded="false" aria-controls="outline-panel">
-            <span class="outline-marks" aria-hidden="true"></span>
-          </button>
+          <button type="button" aria-label="Table of contents" aria-expanded="false" aria-controls="outline-panel"></button>
           <div id="outline-panel" inert>
             <%- outline %>
           </div>
