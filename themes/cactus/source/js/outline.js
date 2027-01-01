@@ -83,6 +83,8 @@
     }, 180);
   });
   nav.addEventListener('focusout', event => {
+    // Following a TOC link transfers focus to its heading without dismissing the menu.
+    if (sections.some(({ link, heading }) => link === event.target && heading === event.relatedTarget)) return;
     if (!nav.contains(event.relatedTarget)) setOpen(false);
   });
   button.addEventListener('click', () => setOpen(panel.inert));
@@ -94,7 +96,6 @@
       section.heading.tabIndex = -1;
       section.heading.focus({ preventScroll: true });
     }
-    setOpen(false);
   });
   document.addEventListener('click', event => {
     if (!panel.inert && !nav.contains(event.target)) setOpen(false);
