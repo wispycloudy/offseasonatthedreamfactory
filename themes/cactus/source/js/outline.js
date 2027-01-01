@@ -43,10 +43,13 @@
     active.link.setAttribute('aria-current', 'location');
     active.mark.classList.add('current');
     center(marks, active.mark);
-    if (!panel.hidden) center(list, active.link);
+    if (!panel.inert) center(list, active.link);
   }
+  let closeTimer;
   function setOpen(open) {
-    panel.hidden = !open;
+    clearTimeout(closeTimer);
+    if (open === !panel.inert) return;
+    panel.inert = !open;
     button.setAttribute('aria-expanded', String(open));
     if (open) center(list, active.link);
   }
@@ -54,12 +57,14 @@
     if (event.pointerType === 'mouse') setOpen(true);
   });
   nav.addEventListener('pointerleave', event => {
-    if (event.pointerType === 'mouse' && !nav.matches(':has(:focus-visible)')) setOpen(false);
+    if (event.pointerType === 'mouse' && !nav.querySelector(':focus-visible')) {
+      closeTimer = setTimeout(() => setOpen(false), 160);
+    }
   });
   nav.addEventListener('focusout', event => {
     if (!nav.contains(event.relatedTarget)) setOpen(false);
   });
-  button.addEventListener('click', () => setOpen(panel.hidden));
+  button.addEventListener('click', () => setOpen(panel.inert));
   list.addEventListener('click', event => {
     const link = event.target.closest('a');
     if (!link) return;
@@ -71,10 +76,10 @@
     setOpen(false);
   });
   document.addEventListener('click', event => {
-    if (!panel.hidden && !nav.contains(event.target)) setOpen(false);
+    if (!panel.inert && !nav.contains(event.target)) setOpen(false);
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !panel.hidden) {
+    if (event.key === 'Escape' && !panel.inert) {
       setOpen(false);
       button.focus();
     }

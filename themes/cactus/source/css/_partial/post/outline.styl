@@ -1,7 +1,7 @@
 #article-outline
   position: fixed
   z-index: 100
-  right: .25rem
+  right: .5rem
   top: 50%
   transform: translateY(-50%)
 
@@ -14,14 +14,10 @@
     border: none
     background: transparent
     cursor: pointer
+    transition: opacity .18s ease
 
     &[aria-expanded="true"]
-      position: absolute
-      right: 0
-      top: 50%
-      transform: translateY(-50%)
       opacity: 0
-      pointer-events: none
 
   .outline-marks
     display: flex
@@ -37,17 +33,51 @@
       height: 3px
       border-radius: 3px
       background: rgba($color-meta, .55)
+      transition: width .22s ease, background-color .22s ease
 
     .current
       width: 100% !important
       background: $color-accent-1
 
 #outline-panel
+  position: absolute
+  right: 0
+  top: 50%
+  transform: translateY(-50%)
   width: max-content
-  max-width: calc(100vw - 1rem)
+  max-width: calc(100vw - 1.5rem)
   font-size: .8rem
-  padding: 1.25rem 0 1.25rem 2.5rem
-  background: linear-gradient(to left, $color-background 0, $color-background calc(100% - 2.5rem), transparent)
+  line-height: 1.45
+  padding: .5rem 0 .5rem .75rem
+  isolation: isolate
+  opacity: 0
+  pointer-events: none
+  visibility: hidden
+  transition: opacity .22s ease, visibility 0s linear .22s
+
+  &:before
+    content: ''
+    position: absolute
+    z-index: -1
+    inset: -2rem -.5rem -2rem -2.5rem
+    pointer-events: none
+    background: rgba($color-background, .9)
+    backdrop-filter: blur(10px)
+    mask-image: linear-gradient(to right, transparent, black 3rem), linear-gradient(to bottom, transparent, black 2.25rem, black calc(100% - 2.25rem), transparent)
+    mask-composite: intersect
+
+  &:not([inert])
+    opacity: 1
+    visibility: visible
+    pointer-events: auto
+    transition-delay: 0s
+
+    .toc-text
+      transform: translateX(0)
+
+  .toc-text
+    transform: translateX(.65rem)
+    transition: transform .26s cubic-bezier(.22, .61, .36, 1)
 
   ol, li
     list-style: none
@@ -56,7 +86,7 @@
 
   .toc
     max-height: 55vh
-    max-width: 18rem
+    max-width: 20rem
     overflow-y: auto
     overscroll-behavior: contain
     scrollbar-width: none
@@ -71,6 +101,7 @@
     text-decoration: none
     color: $color-meta
     overflow-wrap: anywhere
+    transition: color .18s ease
 
     &:after
       content: ''
@@ -80,6 +111,7 @@
       border-radius: 3px
       background: currentColor
       opacity: .55
+      transition: opacity .18s ease, width .22s ease
 
     &:hover, &:focus-visible, &[aria-current]
       color: $color-accent-1
@@ -87,30 +119,16 @@
       &:after
         opacity: 1
 
-    &[aria-current]
-      font-weight: bold
+    &[aria-current]:after
+      width: 24px
 
-      &:after
-        width: 24px
-
-@media (prefers-reduced-motion: no-preference)
-  #outline-panel .toc-text
-    animation: outline-in .16s ease-out
-
-@keyframes outline-in
-  from
-    opacity: 0
-    transform: translateX(8px)
-  to
-    opacity: 1
-    transform: translateX(0)
+@media (prefers-reduced-motion: reduce)
+  #article-outline button, #article-outline .outline-marks span,
+  #outline-panel, #outline-panel .toc-text, #outline-panel a, #outline-panel a:after
+    transition: none
 
 .e-content :is(h1,h2,h3,h4,h5,h6)[id]
   scroll-margin-top: 2rem
-
-@media (min-width: 40rem)
-  .with-sidebar:has(#article-outline) > .index
-    padding-right: 1.75rem
 
 @media (max-width: 39.99rem)
   #article-outline
@@ -118,10 +136,10 @@
     bottom: 4.5rem
     transform: none
 
-    button
-      background: linear-gradient(to left, $color-background 65%, transparent)
-
   #outline-panel
+    top: auto
+    bottom: 0
+    transform: none
     padding-block: .5rem
     .toc
       max-height: unquote('min(50vh, 100dvh - 10rem)')
