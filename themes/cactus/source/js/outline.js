@@ -39,26 +39,34 @@
     active.link.setAttribute('aria-current', 'location');
     if (panel.inert) revealActive();
   }
-  let closeTimer;
+  let hoverTimer;
   function setOpen(open) {
-    clearTimeout(closeTimer);
+    clearTimeout(hoverTimer);
     if (open === !panel.inert) return;
     panel.inert = !open;
     button.setAttribute('aria-expanded', String(open));
     if (!open) revealActive();
   }
   nav.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse') setOpen(true);
+    if (event.pointerType !== 'mouse') return;
+    clearTimeout(hoverTimer);
+    if (panel.inert) hoverTimer = setTimeout(() => setOpen(true), 75);
   });
   nav.addEventListener('pointerleave', event => {
-    if (event.pointerType === 'mouse' && !nav.querySelector(':focus-visible')) {
-      closeTimer = setTimeout(() => setOpen(false), 160);
-    }
+    if (event.pointerType !== 'mouse') return;
+    clearTimeout(hoverTimer);
+    // Only a keyboard user navigating the links should hold the panel open.
+    if (!panel.inert) hoverTimer = setTimeout(() => {
+      if (!panel.querySelector(':focus-visible')) setOpen(false);
+    }, 180);
   });
   nav.addEventListener('focusout', event => {
     if (!nav.contains(event.relatedTarget)) setOpen(false);
   });
-  button.addEventListener('click', () => setOpen(panel.inert));
+  button.addEventListener('click', event => {
+    // A mouse click often follows hover. It must not activate the link below.
+    setOpen(event.pointerType === 'mouse' || panel.inert);
+  });
   list.addEventListener('click', event => {
     const link = event.target.closest('a');
     if (!link) return;
@@ -73,11 +81,12 @@
     if (!panel.inert && !nav.contains(event.target)) setOpen(false);
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !panel.inert) {
+    if (event.key === 'Escape') {
+      if (panel.contains(document.activeElement)) button.focus({ preventScroll: true });
       setOpen(false);
-      button.focus();
     }
   });
+  window.addEventListener('blur', () => setOpen(false));
   let pending = false;
   function schedule() {
     if (pending) return;
